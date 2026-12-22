@@ -1,0 +1,1325 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <meta name="description" content="Jabaa Enterprise - Enterprise IT Support, Telegram Mini Apps, Digital Media, and 12 Online Courses in ETB.">
+    <title>Jabaa Enterprise | 12 Online Courses & Estimator</title>
+
+    <link rel="icon" href="assets/favicon.ico">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        /* ================= THEME VARIABLES ================= */
+        :root,
+        [data-theme="dark"] {
+            --bg-main: #060913;
+            --bg-card: rgba(17, 24, 39, 0.78);
+            --bg-glass: rgba(10, 15, 30, 0.9);
+            --input-bg: rgba(255, 255, 255, 0.04);
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --border-subtle: rgba(255, 255, 255, 0.1);
+            --accent-glow: rgba(245, 158, 11, 0.24);
+            --shadow-card: 0 12px 32px rgba(0, 0, 0, 0.45);
+        }
+
+        [data-theme="light"] {
+            --bg-main: #f1f5f9;
+            --bg-card: rgba(255, 255, 255, 0.94);
+            --bg-glass: rgba(255, 255, 255, 0.95);
+            --input-bg: rgba(15, 23, 42, 0.04);
+            --text-primary: #0f172a;
+            --text-secondary: #475569;
+            --border-subtle: rgba(15, 23, 42, 0.14);
+            --accent-glow: rgba(245, 158, 11, 0.18);
+            --shadow-card: 0 10px 25px rgba(15, 23, 42, 0.08);
+        }
+
+        /* ================= RESET & BASE ================= */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg-main) !important;
+            color: var(--text-primary) !important;
+            line-height: 1.6;
+            overflow-x: hidden;
+            transition: background-color 0.25s ease, color 0.25s ease;
+            background-image:
+                radial-gradient(circle at 15% 10%, rgba(245, 158, 11, 0.09), transparent 36%),
+                radial-gradient(circle at 85% 40%, rgba(0, 242, 254, 0.08), transparent 36%);
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        /* ================= GRADIENT TEXT UTILITIES ================= */
+        .grad-cyan { background: linear-gradient(135deg, #00f2fe 0%, #38bdf8 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; font-weight: 800; }
+        .grad-purple { background: linear-gradient(135deg, #c084fc 0%, #818cf8 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; font-weight: 800; }
+        .grad-gold { background: linear-gradient(135deg, #fde047 0%, #f59e0b 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; font-weight: 800; }
+        .grad-emerald { background: linear-gradient(135deg, #34d399 0%, #10b981 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; font-weight: 800; }
+
+        /* ================= HEADER & MOBILE NAV ================= */
+        .header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.65rem;
+            padding: 0.85rem 1.25rem;
+            background: var(--bg-glass) !important;
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .logo-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            flex-shrink: 0;
+        }
+
+        .company-logo-img {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            object-fit: cover;
+            border: 1.5px solid #f59e0b;
+            box-shadow: 0 0 10px var(--accent-glow);
+        }
+
+        .logo-text {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1rem;
+            font-weight: 700;
+            letter-spacing: 0.4px;
+            white-space: nowrap;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 0.55rem;
+            flex-shrink: 0;
+        }
+
+        .theme-toggle {
+            width: 38px;
+            height: 38px;
+            border-radius: 10px;
+            border: 1px solid var(--border-subtle);
+            background: var(--bg-card) !important;
+            color: var(--text-primary) !important;
+            font-size: 1rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            cursor: pointer;
+            transition: transform 0.15s ease;
+        }
+
+        .theme-toggle:active { transform: scale(0.92); }
+
+        .btn-portfolio-pill {
+            display: none;
+            align-items: center;
+            gap: 0.4rem;
+            padding: 0.48rem 0.85rem;
+            border-radius: 10px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            background: rgba(0, 242, 254, 0.1);
+            border: 1px solid rgba(0, 242, 254, 0.3);
+            color: #38bdf8;
+            white-space: nowrap;
+        }
+
+        .menu-toggle {
+            width: 38px;
+            height: 38px;
+            border-radius: 10px;
+            border: 1px solid var(--border-subtle);
+            background: var(--bg-card) !important;
+            color: var(--text-primary) !important;
+            font-size: 1.05rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            cursor: pointer;
+        }
+
+        .navbar {
+            display: none;
+            position: fixed;
+            top: 67px;
+            left: 0;
+            right: 0;
+            background: var(--bg-glass) !important;
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border-subtle);
+            flex-direction: column;
+            padding: 1rem 1.25rem 1.5rem;
+            gap: 0.4rem;
+            z-index: 999;
+        }
+
+        .navbar.open { display: flex; }
+
+        .navbar a {
+            padding: 0.7rem 0.9rem;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 0.92rem;
+            color: var(--text-secondary);
+            white-space: nowrap;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+        }
+
+        .navbar a.active,
+        .navbar a:hover {
+            background: rgba(245, 158, 11, 0.12);
+            color: var(--text-primary);
+        }
+
+        /* ================= CONTAINER & SECTIONS ================= */
+        .container {
+            width: 100%;
+            max-width: 1120px;
+            margin: 0 auto;
+            padding: 0 1.25rem;
+        }
+
+        .section {
+            padding: 2.75rem 0;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 1.75rem;
+        }
+
+        .section-tag {
+            font-size: 0.74rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 0.35rem;
+        }
+
+        .section-title {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.75rem;
+            line-height: 1.2;
+        }
+
+        .glass-panel {
+            background: var(--bg-card) !important;
+            border: 1px solid var(--border-subtle);
+            border-radius: 22px;
+            padding: 1.35rem;
+            box-shadow: var(--shadow-card);
+        }
+
+        /* ================= HERO ================= */
+        .hero-box {
+            padding: 2rem 0 1.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1.75rem;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.38rem 0.85rem;
+            border-radius: 999px;
+            background: rgba(245, 158, 11, 0.12);
+            border: 1px solid rgba(245, 158, 11, 0.35);
+            font-size: 0.76rem;
+            font-weight: 700;
+            color: #fbbf24;
+            margin-bottom: 0.9rem;
+        }
+
+        .badge-icon {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .hero-box h1 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 2rem;
+            line-height: 1.18;
+            margin-bottom: 0.85rem;
+        }
+
+        .hero-box > div > p {
+            color: var(--text-secondary);
+            font-size: 0.92rem;
+            margin-bottom: 1.4rem;
+        }
+
+        .hero-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 0.7rem;
+            margin-bottom: 1.75rem;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            padding: 0.85rem 1.35rem;
+            border: none;
+            border-radius: 13px;
+            font-family: inherit;
+            font-weight: 700;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: transform 0.2s ease;
+        }
+
+        .btn:active { transform: scale(0.97); }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #fde047 0%, #f59e0b 100%);
+            color: #090d16 !important;
+            box-shadow: 0 8px 20px rgba(245, 158, 11, 0.25);
+        }
+
+        .btn-outline {
+            background: var(--bg-card) !important;
+            border: 1px solid rgba(0, 242, 254, 0.35);
+            color: var(--text-primary) !important;
+        }
+
+        .btn-glass {
+            background: var(--input-bg);
+            border: 1px solid var(--border-subtle);
+            color: var(--text-primary) !important;
+        }
+
+        .metrics-bar {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 0.6rem;
+            padding: 1rem;
+            border-radius: 16px;
+            background: var(--bg-card) !important;
+            border: 1px solid var(--border-subtle);
+            text-align: center;
+        }
+
+        .metrics-bar h3 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.25rem;
+            color: #fbbf24;
+        }
+
+        .metrics-bar p {
+            font-size: 0.72rem;
+            color: var(--text-secondary);
+            font-weight: 600;
+        }
+
+        .code-card {
+            background: #090e1c !important;
+            color: #e2e8f0 !important;
+            border: 1px solid var(--border-subtle);
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: var(--shadow-card);
+        }
+
+        .code-topbar {
+            display: flex;
+            align-items: center;
+            gap: 0.45rem;
+            padding: 0.75rem 1rem;
+            background: rgba(255, 255, 255, 0.04);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            font-size: 0.78rem;
+            font-weight: 700;
+        }
+
+        .dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+        .dot.red { background: #ef4444; }
+        .dot.yellow { background: #eab308; }
+        .dot.green { background: #22c55e; }
+
+        .code-body {
+            padding: 1.15rem;
+            font-family: monospace;
+            font-size: 0.82rem;
+            line-height: 1.65;
+            overflow-x: auto;
+        }
+
+        .kw { color: #c084fc; }
+        .vr { color: #38bdf8; }
+        .nm { color: #fbbf24; }
+        .st { color: #34d399; }
+
+        /* ================= MATRIX & COURSES ================= */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1rem;
+        }
+
+        .matrix-item {
+            background: var(--bg-card) !important;
+            border: 1px solid var(--border-subtle);
+            border-radius: 18px;
+            padding: 1.25rem;
+            box-shadow: var(--shadow-card);
+        }
+
+        .matrix-item i {
+            font-size: 1.25rem;
+            color: #fbbf24;
+            margin-bottom: 0.6rem;
+        }
+
+        .matrix-item h3 {
+            font-size: 1.05rem;
+            margin-bottom: 0.35rem;
+        }
+
+        .matrix-item p {
+            font-size: 0.86rem;
+            color: var(--text-secondary);
+        }
+
+        .level-block {
+            margin-bottom: 2rem;
+        }
+
+        .level-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            padding: 0.35rem 0.8rem;
+            border-radius: 999px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            background: rgba(245, 158, 11, 0.14);
+            color: #fbbf24;
+            margin-bottom: 0.4rem;
+        }
+
+        .level-desc {
+            font-size: 0.86rem;
+            color: var(--text-secondary);
+            margin-bottom: 1rem;
+        }
+
+        .course-card {
+            display: block;
+            background: var(--input-bg);
+            border: 1px solid var(--border-subtle);
+            border-radius: 16px;
+            padding: 1.1rem;
+            cursor: pointer;
+            transition: border-color 0.2s ease, transform 0.2s ease;
+        }
+
+        .course-card.selected {
+            border-color: #f59e0b;
+            background: rgba(245, 158, 11, 0.08);
+            box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.18);
+        }
+
+        .course-card input[type="radio"] {
+            display: none;
+        }
+
+        .course-card i {
+            font-size: 1.2rem;
+            color: #38bdf8;
+            margin-bottom: 0.45rem;
+        }
+
+        .course-card h4 {
+            font-size: 0.98rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .course-card p {
+            font-size: 0.82rem;
+            color: var(--text-secondary);
+            margin-bottom: 0.75rem;
+        }
+
+        .price-row {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            font-weight: 800;
+        }
+
+        .old-price {
+            font-size: 0.78rem;
+            color: var(--text-secondary);
+            text-decoration: line-through;
+        }
+
+        .new-price {
+            font-size: 0.95rem;
+            color: #34d399;
+        }
+
+        /* ================= ESTIMATOR FORM & SUMMARY ================= */
+        .reg-box {
+            margin-top: 2rem;
+            padding-top: 1.75rem;
+            border-top: 1px solid var(--border-subtle);
+        }
+
+        .reg-box > h3 {
+            font-size: 1.2rem;
+            margin-bottom: 1.1rem;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.82rem;
+            font-weight: 700;
+            margin-bottom: 0.4rem;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 0.78rem 0.95rem;
+            border-radius: 12px;
+            border: 1px solid var(--border-subtle);
+            background: var(--bg-main);
+            color: var(--text-primary);
+            font-family: inherit;
+            font-size: 0.9rem;
+            outline: none;
+        }
+
+        .form-control:focus {
+            border-color: #f59e0b;
+        }
+
+        .summary-box {
+            background: rgba(245, 158, 11, 0.08);
+            border: 1px solid rgba(245, 158, 11, 0.3);
+            border-radius: 16px;
+            padding: 1.15rem;
+            margin: 1.25rem 0;
+        }
+
+        .summary-box p {
+            font-size: 0.86rem;
+            color: var(--text-secondary);
+            margin-bottom: 0.35rem;
+        }
+
+        .summary-box h2 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.65rem;
+            color: #34d399;
+            display: inline-block;
+            margin-right: 0.6rem;
+        }
+
+        .summary-box small {
+            display: block;
+            margin-top: 0.5rem;
+            font-size: 0.76rem;
+            color: var(--text-secondary);
+        }
+
+        .status-msg {
+            margin-top: 0.75rem;
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-align: center;
+        }
+
+        /* ================= CONTACT & FOOTER ================= */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.25rem;
+        }
+
+        .contact-row {
+            display: flex;
+            align-items: center;
+            gap: 0.85rem;
+            margin-top: 1rem;
+        }
+
+        .contact-row i {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            background: rgba(245, 158, 11, 0.12);
+            color: #fbbf24;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .contact-row p {
+            font-size: 0.86rem;
+            color: var(--text-secondary);
+        }
+
+        .footer {
+            border-top: 1px solid var(--border-subtle);
+            padding: 2rem 0 1.5rem;
+            margin-top: 2rem;
+            background: var(--bg-glass) !important;
+            text-align: center;
+            font-size: 0.82rem;
+            color: var(--text-secondary);
+        }
+
+        .footer-top {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.6rem;
+            margin-bottom: 1.25rem;
+        }
+
+        /* ================= MODAL ================= */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.75);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+        }
+
+        .modal-overlay.open { display: flex; }
+
+        .modal-content {
+            width: 100%;
+            max-width: 900px;
+            height: 80vh;
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: 18px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .modal-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0.85rem 1.1rem;
+            border-bottom: 1px solid var(--border-subtle);
+            font-size: 0.95rem;
+            font-weight: 700;
+        }
+
+        .close-modal {
+            font-size: 1.4rem;
+            cursor: pointer;
+            line-height: 1;
+        }
+
+        .modal-body { flex: 1; }
+        .modal-body iframe { width: 100%; height: 100%; border: none; }
+
+        /* ================= DESKTOP SCALING (900px+) ================= */
+        @media (min-width: 900px) {
+            .menu-toggle { display: none !important; }
+            .btn-portfolio-pill { display: inline-flex; }
+
+            .navbar {
+                display: flex !important;
+                position: static;
+                flex-direction: row;
+                align-items: center;
+                background: transparent !important;
+                backdrop-filter: none;
+                border: none;
+                padding: 0;
+                gap: 0.2rem;
+            }
+
+            .hero-box {
+                flex-direction: row;
+                align-items: center;
+                justify-content: space-between;
+                padding: 3.5rem 0 2.5rem;
+            }
+
+            .hero-box > div:first-child { max-width: 580px; }
+            .hero-box > div:last-child { width: 390px; flex-shrink: 0; }
+            .hero-actions { flex-direction: row; flex-wrap: wrap; }
+            .hero-box h1 { font-size: 2.65rem; }
+
+            .cards-grid.two-col { grid-template-columns: repeat(2, 1fr); }
+            .cards-grid.three-col { grid-template-columns: repeat(3, 1fr); }
+            .form-grid { grid-template-columns: repeat(2, 1fr); }
+            .contact-grid { grid-template-columns: 1fr 1.15fr; align-items: start; }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header class="header">
+        <a href="index.html" class="logo-wrapper">
+            <img src="images/company-logo.jpg" alt="Jabaa Enterprise Logo" class="company-logo-img">
+            <span class="logo-text">JABAA <span class="grad-gold">ENTERPRISE</span></span>
+        </a>
+
+        <nav class="navbar" id="navbar">
+            <a href="#home" class="active"><i class="fas fa-house-chimney"></i> Home</a>
+            <a href="#matrix"><i class="fas fa-sitemap"></i> Matrix</a>
+            <a href="#estimator"><i class="fas fa-graduation-cap"></i> Courses</a>
+            <a href="#contact"><i class="fas fa-envelope"></i> Contact</a>
+        </nav>
+
+        <div class="header-actions">
+            <button id="theme-toggle" class="theme-toggle" aria-label="Toggle Light and Dark Theme" title="Switch Theme">
+                <i class="fas fa-sun" id="theme-icon"></i>
+            </button>
+
+            <a href="../index.html" class="btn-portfolio-pill">
+                <i class="fas fa-user-code"></i> Portfolio
+            </a>
+
+            <button class="menu-toggle" id="menu-toggle" aria-label="Toggle navigation menu">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <!-- HERO SECTION -->
+        <section class="hero-box" id="home">
+            <div>
+                <div class="hero-badge">
+                    <img src="images/company-logo.jpg" alt="Logo Icon" class="badge-icon">
+                    <span>Pioneering Tech &amp; Digital Enterprise</span>
+                </div>
+
+                <h1>Empowering Operations with <span class="grad-gold">Enterprise IT &amp; Skills Training</span></h1>
+                <p>
+                    Jabaa Enterprise delivers practical IT &amp; systems support, Telegram Mini App financial tools, digital media growth, and 12 online courses priced in Ethiopian Birr (ETB).
+                </p>
+
+                <div class="hero-actions">
+                    <a href="#estimator" class="btn btn-primary">
+                        Browse 12 Courses &amp; Pricing <i class="fas fa-arrow-right"></i>
+                    </a>
+                    <a href="../index.html" class="btn btn-outline">
+                        <i class="fas fa-briefcase"></i> Founder Portfolio
+                    </a>
+                    <button type="button" onclick="openPortfolioModal()" class="btn btn-glass">
+                        <i class="fas fa-window-restore"></i> Live Preview
+                    </button>
+                </div>
+
+                <div class="metrics-bar">
+                    <div>
+                        <h3>10,000+</h3>
+                        <p>Community Reach</p>
+                    </div>
+                    <div>
+                        <h3>99.9%</h3>
+                        <p>System Reliability</p>
+                    </div>
+                    <div>
+                        <h3>12</h3>
+                        <p>Online Courses</p>
+                    </div>
+                </div>
+            </div>
+
+            <div>
+                <div class="code-card">
+                    <div class="code-topbar">
+                        <span class="dot red"></span>
+                        <span class="dot yellow"></span>
+                        <span class="dot green"></span>
+                        <span>Jabaa Enterprise Hub</span>
+                    </div>
+                    <div class="code-body">
+                        <code>
+                            <span class="kw">const</span> <span class="vr">JabaaAcademy</span> = {<br>
+                            &nbsp;&nbsp;totalCourses: <span class="nm">12</span>,<br>
+                            &nbsp;&nbsp;tracks: [<span class="st">"Beginner"</span>, <span class="st">"Intermediate"</span>, <span class="st">"Advanced"</span>, <span class="st">"Master"</span>],<br>
+                            &nbsp;&nbsp;currency: <span class="st">"ETB"</span>,<br>
+                            &nbsp;&nbsp;telegram: <span class="st">"@Isaantaee"</span><br>
+                            };
+                        </code>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ENTERPRISE CAPABILITY MATRIX -->
+        <section class="section" id="matrix">
+            <div class="section-header">
+                <p class="section-tag grad-gold">ENTERPRISE CAPABILITIES</p>
+                <h2 class="section-title">What Drives <span class="grad-cyan">Jabaa Enterprise</span></h2>
+            </div>
+
+            <div class="cards-grid two-col">
+                <div class="matrix-item">
+                    <i class="fas fa-university"></i>
+                    <h3>1. Banking &amp; Enterprise IT Support</h3>
+                    <p>Workstation reliability, application &amp; middleware operations, user access workflows, and daily technical support.</p>
+                </div>
+
+                <div class="matrix-item">
+                    <i class="fas fa-network-wired"></i>
+                    <h3>2. Network &amp; Access Operations</h3>
+                    <p>Structured LAN connectivity, switch/router diagnostics, IP configuration, and role-based access practices.</p>
+                </div>
+
+                <div class="matrix-item">
+                    <i class="fab fa-telegram"></i>
+                    <h3>3. Telegram Mini App Trackers</h3>
+                    <p>Mobile-first group contribution ledgers, spinning-wheel draw tools, and scheduled reminder workflows.</p>
+                </div>
+
+                <div class="matrix-item">
+                    <i class="fas fa-code"></i>
+                    <h3>4. Web &amp; Data Applications</h3>
+                    <p>Responsive web portals, database-backed tools, and practical internal operational utilities.</p>
+                </div>
+
+                <div class="matrix-item">
+                    <i class="fab fa-facebook"></i>
+                    <h3>5. Jabaa Pioneer Digital Media</h3>
+                    <p>Afaan Oromoo storytelling, cultural reflections, and community content reaching thousands of followers.</p>
+                </div>
+
+                <div class="matrix-item">
+                    <i class="fas fa-bullhorn"></i>
+                    <h3>6. Digital Growth &amp; Outreach</h3>
+                    <p>Audience engagement, content distribution, and practical social media growth workflows.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 12 ONLINE COURSES ESTIMATOR -->
+        <section class="section" id="estimator">
+            <div class="section-header">
+                <p class="section-tag grad-gold">SPECIAL ETB PRICING</p>
+                <h2 class="section-title">12 Online Courses <span class="grad-cyan">Estimator</span></h2>
+            </div>
+
+            <div class="glass-panel">
+                <form id="course-estimator-form">
+
+                    <!-- 1. BEGINNER LEVEL (5 COURSES) -->
+                    <div class="level-block">
+                        <span class="level-pill"><i class="fas fa-seedling"></i> Beginner Level (5 Courses)</span>
+                        <p class="level-desc">Foundational courses in computing, web basics, workplace English, Python, and focus habits.</p>
+                        <div class="cards-grid three-col">
+                            <label class="course-card selected" onclick="selectCourse(this)">
+                                <input type="radio" name="course_choice" value="Computer Fundamentals & IT Basics" data-price="1200" data-old-price="1600" checked>
+                                <i class="fas fa-desktop"></i>
+                                <h4>1. Computer Fundamentals &amp; IT Basics</h4>
+                                <p>Hardware setup, OS navigation, basic troubleshooting, and office tools.</p>
+                                <div class="price-row">
+                                    <span class="old-price">1,600 ETB</span>
+                                    <span class="new-price">1,200 ETB</span>
+                                </div>
+                            </label>
+
+                            <label class="course-card" onclick="selectCourse(this)">
+                                <input type="radio" name="course_choice" value="HTML, CSS & Web Foundations" data-price="1500" data-old-price="2000">
+                                <i class="fab fa-html5"></i>
+                                <h4>2. HTML, CSS &amp; Web Foundations</h4>
+                                <p>Build responsive layouts, landing pages, and clean mobile-first interfaces.</p>
+                                <div class="price-row">
+                                    <span class="old-price">2,000 ETB</span>
+                                    <span class="new-price">1,500 ETB</span>
+                                </div>
+                            </label>
+
+                            <label class="course-card" onclick="selectCourse(this)">
+                                <input type="radio" name="course_choice" value="Workplace English Conversation" data-price="1500" data-old-price="2000">
+                                <i class="fas fa-comments"></i>
+                                <h4>3. Workplace English Speaking</h4>
+                                <p>Practical speaking practice, grammar confidence, and workplace communication.</p>
+                                <div class="price-row">
+                                    <span class="old-price">2,000 ETB</span>
+                                    <span class="new-price">1,500 ETB</span>
+                                </div>
+                            </label>
+
+                            <label class="course-card" onclick="selectCourse(this)">
+                                <input type="radio" name="course_choice" value="Intro to Python Scripting" data-price="1800" data-old-price="2400">
+                                <i class="fab fa-python"></i>
+                                <h4>4. Intro to Python &amp; Automation</h4>
+                                <p>Core Python syntax, loops, file processing, and simple task scripts.</p>
+                                <div class="price-row">
+                                    <span class="old-price">2,400 ETB</span>
+                                    <span class="new-price">1,800 ETB</span>
+                                </div>
+                            </label>
+
+                            <label class="course-card" onclick="selectCourse(this)">
+                                <input type="radio" name="course_choice" value="Focus & Productivity Habits" data-price="1200" data-old-price="1600">
+                                <i class="fas fa-brain"></i>
+                                <h4>5. Focus &amp; Productivity Habits</h4>
+                                <p>Task breakdown, time routines, and distraction management for busy workflows.</p>
+                                <div class="price-row">
+                                    <span class="old-price">1,600 ETB</span>
+                                    <span class="new-price">1,200 ETB</span>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- 2. INTERMEDIATE LEVEL (4 COURSES) -->
+                    <div class="level-block">
+                        <span class="level-pill"><i class="fas fa-layer-group"></i> Intermediate Level (4 Courses)</span>
+                        <p class="level-desc">Hands-on skill tracks for JavaScript, IT &amp; networking, media, and digital outreach.</p>
+                        <div class="cards-grid two-col">
+                            <label class="course-card" onclick="selectCourse(this)">
+                                <input type="radio" name="course_choice" value="JavaScript & Interactive Web Development" data-price="2500" data-old-price="3300">
+                                <i class="fab fa-js"></i>
+                                <h4>6. JavaScript &amp; Interactive Web</h4>
+                                <p>DOM state, async requests, APIs, and interactive browser apps.</p>
+                                <div class="price-row">
+                                    <span class="old-price">3,300 ETB</span>
+                                    <span class="new-price">2,500 ETB</span>
+                                </div>
+                            </label>
+
+                            <label class="course-card" onclick="selectCourse(this)">
+                                <input type="radio" name="course_choice" value="Banking IT & Network Routing" data-price="2800" data-old-price="3700">
+                                <i class="fas fa-network-wired"></i>
+                                <h4>7. IT Operations &amp; Networking</h4>
+                                <p>LAN troubleshooting, switch/router basics, IP addressing, and support workflows.</p>
+                                <div class="price-row">
+                                    <span class="old-price">3,700 ETB</span>
+                                    <span class="new-price">2,800 ETB</span>
+                                </div>
+                            </label>
+
+                            <label class="course-card" onclick="selectCourse(this)">
+                                <input type="radio" name="course_choice" value="Digital Media & Content Editing" data-price="2200" data-old-price="2900">
+                                <i class="fas fa-photo-film"></i>
+                                <h4>8. Digital Media &amp; Storytelling</h4>
+                                <p>Script structure, short-form editing, visual branding, and audience retention.</p>
+                                <div class="price-row">
+                                    <span class="old-price">2,900 ETB</span>
+                                    <span class="new-price">2,200 ETB</span>
+                                </div>
+                            </label>
+
+                            <label class="course-card" onclick="selectCourse(this)">
+                                <input type="radio" name="course_choice" value="Digital Outreach & Page Growth" data-price="1900" data-old-price="2500">
+                                <i class="fas fa-bullhorn"></i>
+                                <h4>9. Digital Outreach &amp; Page Growth</h4>
+                                <p>Campaign planning, post scheduling, and audience growth across social channels.</p>
+                                <div class="price-row">
+                                    <span class="old-price">2,500 ETB</span>
+                                    <span class="new-price">1,900 ETB</span>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- 3. ADVANCED LEVEL (2 COURSES) -->
+                    <div class="level-block">
+                        <span class="level-pill"><i class="fas fa-rocket"></i> Advanced Level (2 Courses)</span>
+                        <p class="level-desc">Full-stack systems and Telegram Mini App engineering tracks.</p>
+                        <div class="cards-grid two-col">
+                            <label class="course-card" onclick="selectCourse(this)">
+                                <input type="radio" name="course_choice" value="Full-Stack Web Engineering" data-price="3500" data-old-price="4600">
+                                <i class="fas fa-database"></i>
+                                <h4>10. Full-Stack Web &amp; Databases</h4>
+                                <p>Frontend + backend integration, relational databases, and deployment basics.</p>
+                                <div class="price-row">
+                                    <span class="old-price">4,600 ETB</span>
+                                    <span class="new-price">3,500 ETB</span>
+                                </div>
+                            </label>
+
+                            <label class="course-card" onclick="selectCourse(this)">
+                                <input type="radio" name="course_choice" value="Telegram Mini-Apps & Bot Ecosystems" data-price="3200" data-old-price="4200">
+                                <i class="fab fa-telegram"></i>
+                                <h4>11. Telegram Mini Apps &amp; Bots</h4>
+                                <p>Build Mini Apps, financial trackers, and automated scheduled reminders.</p>
+                                <div class="price-row">
+                                    <span class="old-price">4,200 ETB</span>
+                                    <span class="new-price">3,200 ETB</span>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- 4. MASTER LEVEL (1 COURSE) -->
+                    <div class="level-block">
+                        <span class="level-pill"><i class="fas fa-crown"></i> Master Level (1 Course)</span>
+                        <p class="level-desc">Specialized systems security and operational auditing track.</p>
+                        <div class="cards-grid">
+                            <label class="course-card" onclick="selectCourse(this)">
+                                <input type="radio" name="course_choice" value="Enterprise Cyber Security & System Audits" data-price="4500" data-old-price="6000">
+                                <i class="fas fa-user-shield"></i>
+                                <h4>12. Systems Security &amp; Operational Audits</h4>
+                                <p>Access control review, hardening checklists, and operational risk mitigation.</p>
+                                <div class="price-row">
+                                    <span class="old-price">6,000 ETB</span>
+                                    <span class="new-price">4,500 ETB</span>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- REGISTRATION & CALCULATION PANEL -->
+                    <div class="reg-box">
+                        <h3><i class="fas fa-calculator grad-gold"></i> Trainee Registration &amp; Estimate</h3>
+
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="student-count">Number of Trainees</label>
+                                <select id="student-count" class="form-control" onchange="calculateCourseTotal()">
+                                    <option value="1">1 Trainee (Standard Discount)</option>
+                                    <option value="2">2 Trainees (Extra 5% Off)</option>
+                                    <option value="5">5 Trainees (Extra 10% Off)</option>
+                                    <option value="10">10+ Trainees (Extra 15% Off)</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="preferred-schedule">Preferred Schedule</label>
+                                <select id="preferred-schedule" class="form-control">
+                                    <option value="Weekend Evening">Weekend Evening (Online)</option>
+                                    <option value="Weekday Night">Weekday Night (Online)</option>
+                                    <option value="Self-Paced Recorded">Self-Paced + Mentorship</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="student-name">Full Name</label>
+                                <input type="text" id="student-name" class="form-control" placeholder="Enter your full name" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="student-phone">Phone / Telegram</label>
+                                <input type="tel" id="student-phone" class="form-control" placeholder="+251 9XX XXX XXX" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="student-email">Email Address</label>
+                            <input type="email" id="student-email" class="form-control" placeholder="name@example.com" required>
+                        </div>
+
+                        <div class="summary-box">
+                            <p>Selected Course: <strong id="summary-course-title">Computer Fundamentals &amp; IT Basics</strong></p>
+                            <p>Estimated Total:</p>
+                            <span id="estimated-old-cost" class="old-price">1,600 ETB</span>
+                            <h2 id="estimated-cost">1,200 ETB</h2>
+                            <small>Opens Telegram to @Isaantaee with your pre-filled registration summary.</small>
+                        </div>
+
+                        <button type="button" onclick="submitCourseRegistration()" class="btn btn-primary" style="width: 100%;">
+                            <i class="fab fa-telegram-plane"></i> Register &amp; Send to @Isaantaee
+                        </button>
+                        <div id="registration-status" class="status-msg"></div>
+                    </div>
+
+                </form>
+            </div>
+        </section>
+
+        <!-- CONTACT SECTION -->
+        <section class="section" id="contact">
+            <div class="section-header">
+                <p class="section-tag grad-gold">GET IN TOUCH</p>
+                <h2 class="section-title">Connect With <span class="grad-cyan">Jabaa Enterprise</span></h2>
+            </div>
+
+            <div class="contact-grid">
+                <div class="glass-panel">
+                    <h3>Direct Communication</h3>
+                    <p style="font-size: 0.88rem; color: var(--text-secondary); margin-top: 0.35rem;">
+                        Questions about IT support, Mini Apps, media collaboration, or course enrollment?
+                    </p>
+
+                    <div class="contact-row">
+                        <i class="fas fa-envelope"></i>
+                        <div>
+                            <strong>Email</strong>
+                            <p>info@jabaaenterprise.com</p>
+                        </div>
+                    </div>
+
+                    <div class="contact-row">
+                        <i class="fab fa-telegram"></i>
+                        <div>
+                            <strong>Telegram</strong>
+                            <p>@JabaaPioneer / @Isaantaee</p>
+                        </div>
+                    </div>
+
+                    <div class="contact-row">
+                        <i class="fas fa-location-dot"></i>
+                        <div>
+                            <strong>Location</strong>
+                            <p>Addis Ababa, Ethiopia</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="glass-panel">
+                    <form id="jabaa-contact-form" onsubmit="event.preventDefault(); handleContactSubmit();">
+                        <div class="form-group" style="margin-bottom: 1rem;">
+                            <label for="c-name">Your Full Name</label>
+                            <input type="text" id="c-name" class="form-control" required placeholder="Enter full name">
+                        </div>
+
+                        <div class="form-group" style="margin-bottom: 1rem;">
+                            <label for="c-email">Email Address</label>
+                            <input type="email" id="c-email" class="form-control" required placeholder="name@example.com">
+                        </div>
+
+                        <div class="form-group" style="margin-bottom: 1rem;">
+                            <label for="c-message">Message / Inquiry</label>
+                            <textarea id="c-message" rows="4" class="form-control" required placeholder="Write your message here..."></textarea>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary" style="width: 100%;">
+                            Send Message <i class="fas fa-paper-plane"></i>
+                        </button>
+                        <div id="c-status" class="status-msg"></div>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-top">
+                <a href="index.html" class="logo-wrapper">
+                    <img src="images/Pioneering.jpg" alt="Footer Logo" class="company-logo-img">
+                    <span class="logo-text">JABAA <span class="grad-gold">ENTERPRISE</span></span>
+                </a>
+                <p style="max-width: 460px;">
+                    Enterprise IT &amp; operations support, Telegram Mini Apps, digital media, and practical online courses.
+                </p>
+            </div>
+
+            <p>© <span id="jabaa-year">2026</span> Jabaa Enterprise. Built by <a href="../index.html" class="grad-cyan">Yaikob Tesgera</a>. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <!-- LIVE PORTFOLIO MODAL -->
+    <div class="modal-overlay" id="portfolio-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-user-code"></i> Developer Portfolio Preview</h3>
+                <span class="close-modal" onclick="closePortfolioModal()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <iframe src="../index.html" id="portfolio-frame"></iframe>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/main.js"></script>
+
+    <script>
+        // Mobile Menu Toggle
+        const menuToggle = document.getElementById('menu-toggle');
+        const navbar = document.getElementById('navbar');
+        if (menuToggle && navbar) {
+            menuToggle.addEventListener('click', () => {
+                navbar.classList.toggle('open');
+                const icon = menuToggle.querySelector('i');
+                icon.classList.toggle('fa-bars');
+                icon.classList.toggle('fa-xmark');
+            });
+        }
+
+        // Icon-Only 2-Theme Toggle (Dark / Light)
+        const themeToggle = document.getElementById('theme-toggle');
+        const themeIcon = document.getElementById('theme-icon');
+
+        function applyTheme(theme) {
+            const nextTheme = theme === 'light' ? 'light' : 'dark';
+            document.documentElement.setAttribute('data-theme', nextTheme);
+            document.body.setAttribute('data-theme', nextTheme);
+            try {
+                localStorage.setItem('portfolio-theme', nextTheme);
+            } catch (_) {}
+
+            if (themeIcon) {
+                if (nextTheme === 'dark') {
+                    themeIcon.className = 'fas fa-sun';
+                    themeIcon.style.color = '#facc15';
+                } else {
+                    themeIcon.className = 'fas fa-moon';
+                    themeIcon.style.color = '#0284c7';
+                }
+            }
+        }
+
+        let initialTheme = 'dark';
+        try {
+            if (localStorage.getItem('portfolio-theme') === 'light') {
+                initialTheme = 'light';
+            }
+        } catch (_) {}
+        applyTheme(initialTheme);
+
+        if (themeToggle) {
+            themeToggle.addEventListener('click', () => {
+                const current = document.documentElement.getAttribute('data-theme');
+                applyTheme(current === 'light' ? 'dark' : 'light');
+            });
+        }
+
+        // Course Selection & Calculator (fallback if js/main.js doesn't define them)
+        if (typeof window.selectCourse !== 'function') {
+            window.selectCourse = function(card) {
+                document.querySelectorAll('.course-card').forEach(c => c.classList.remove('selected'));
+                card.classList.add('selected');
+                const radio = card.querySelector('input[type="radio"]');
+                if (radio) radio.checked = true;
+                window.calculateCourseTotal();
+            };
+        }
+
+        if (typeof window.calculateCourseTotal !== 'function') {
+            window.calculateCourseTotal = function() {
+                const checked = document.querySelector('input[name="course_choice"]:checked');
+                const countSelect = document.getElementById('student-count');
+                if (!checked || !countSelect) return;
+
+                const count = parseInt(countSelect.value, 10) || 1;
+                const unitPrice = parseFloat(checked.dataset.price) || 0;
+                const unitOldPrice = parseFloat(checked.dataset.oldPrice) || unitPrice;
+
+                let discountRate = 0;
+                if (count >= 10) discountRate = 0.15;
+                else if (count >= 5) discountRate = 0.10;
+                else if (count >= 2) discountRate = 0.05;
+
+                const totalNew = Math.round(unitPrice * count * (1 - discountRate));
+                const totalOld = Math.round(unitOldPrice * count);
+
+                document.getElementById('summary-course-title').textContent = checked.value;
+                document.getElementById('estimated-old-cost').textContent = totalOld.toLocaleString() + ' ETB';
+                document.getElementById('estimated-cost').textContent = totalNew.toLocaleString() + ' ETB';
+            };
+        }
+
+        if (typeof window.submitCourseRegistration !== 'function') {
+            window.submitCourseRegistration = function() {
+                const name = document.getElementById('student-name').value.trim();
+                const phone = document.getElementById('student-phone').value.trim();
+                const email = document.getElementById('student-email').value.trim();
+                const course = document.getElementById('summary-course-title').textContent;
+                const schedule = document.getElementById('preferred-schedule').value;
+                const count = document.getElementById('student-count').value;
+                const total = document.getElementById('estimated-cost').textContent;
+                const statusEl = document.getElementById('registration-status');
+
+                if (!name || !phone || !email) {
+                    statusEl.style.color = '#fb7185';
+                    statusEl.textContent = 'Please fill in your name, phone/Telegram, and email.';
+                    return;
+                }
+
+                const text = encodeURIComponent(
+                    `Hello @Isaantaee, I want to register:\nName: ${name}\nPhone/TG: ${phone}\nEmail: ${email}\nCourse: ${course}\nTrainees: ${count}\nSchedule: ${schedule}\nEstimated Total: ${total}`
+                );
+                statusEl.style.color = '#34d399';
+                statusEl.textContent = 'Opening Telegram to @Isaantaee...';
+                window.open(`https://t.me/Isaantaee?text=${text}`, '_blank');
+            };
+        }
+
+        if (typeof window.handleContactSubmit !== 'function') {
+            window.handleContactSubmit = function() {
+                const name = document.getElementById('c-name').value.trim();
+                const statusEl = document.getElementById('c-status');
+                statusEl.style.color = '#34d399';
+                statusEl.textContent = `Thanks, ${name}! Your inquiry has been received.`;
+                document.getElementById('jabaa-contact-form').reset();
+            };
+        }
+
+        if (typeof window.openPortfolioModal !== 'function') {
+            window.openPortfolioModal = function() {
+                document.getElementById('portfolio-modal').classList.add('open');
+            };
+        }
+
+        if (typeof window.closePortfolioModal !== 'function') {
+            window.closePortfolioModal = function() {
+                document.getElementById('portfolio-modal').classList.remove('open');
+            };
+        }
+
+        const yearEl = document.getElementById('jabaa-year');
+        if (yearEl) yearEl.textContent = new Date().getFullYear();
+    </script>
+</body>
+</html>
