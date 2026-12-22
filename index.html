@@ -1,0 +1,1142 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <meta name="description" content="Yaikob Tesgera - Computer Science Specialist, Full-Stack Web Developer, and Enterprise IT & Network Professional.">
+    <meta name="keywords" content="Computer Science, Web Developer, JavaScript, Python, Networking, Jabaa Enterprise, Portfolio">
+    <meta name="author" content="Yaikob Tesgera">
+    <title>Yaikob Tesgera | Digital Architect & IT Specialist</title>
+
+    <link rel="icon" href="assets/favicon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        /* ================= THEME VARIABLES ================= */
+        :root,
+        [data-theme="dark"] {
+            --bg-main: #060913;
+            --bg-card: rgba(17, 24, 39, 0.78);
+            --bg-glass: rgba(10, 15, 30, 0.9);
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --border-subtle: rgba(255, 255, 255, 0.1);
+            --accent-glow: rgba(0, 242, 254, 0.25);
+            --shadow-card: 0 12px 32px rgba(0, 0, 0, 0.45);
+        }
+
+        [data-theme="light"] {
+            --bg-main: #f1f5f9;
+            --bg-card: rgba(255, 255, 255, 0.94);
+            --bg-glass: rgba(255, 255, 255, 0.95);
+            --text-primary: #0f172a;
+            --text-secondary: #475569;
+            --border-subtle: rgba(15, 23, 42, 0.14);
+            --accent-glow: rgba(14, 165, 233, 0.2);
+            --shadow-card: 0 10px 25px rgba(15, 23, 42, 0.08);
+        }
+
+        /* ================= RESET & BASE ================= */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg-main) !important;
+            color: var(--text-primary) !important;
+            line-height: 1.6;
+            overflow-x: hidden;
+            transition: background-color 0.25s ease, color 0.25s ease;
+            background-image:
+                radial-gradient(circle at 15% 10%, rgba(0, 242, 254, 0.08), transparent 35%),
+                radial-gradient(circle at 85% 40%, rgba(168, 85, 247, 0.08), transparent 35%);
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        /* ================= GRADIENT TEXT UTILITIES ================= */
+        .grad-cyan { background: linear-gradient(135deg, #00f2fe 0%, #38bdf8 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; font-weight: 800; }
+        .grad-purple { background: linear-gradient(135deg, #c084fc 0%, #818cf8 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; font-weight: 800; }
+        .grad-pink { background: linear-gradient(135deg, #fb7185 0%, #f43f5e 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; font-weight: 800; }
+        .grad-gold { background: linear-gradient(135deg, #fde047 0%, #f59e0b 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; font-weight: 800; }
+        .grad-emerald { background: linear-gradient(135deg, #34d399 0%, #10b981 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; font-weight: 800; }
+
+        /* ================= HEADER & MOBILE NAV ================= */
+        .header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+            padding: 0.85rem 1.25rem;
+            background: var(--bg-glass) !important;
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .logo-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 0.65rem;
+            flex-shrink: 0;
+        }
+
+        .logo-avatar {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid #00f2fe;
+            box-shadow: 0 0 12px var(--accent-glow);
+        }
+
+        .logo-text {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.05rem;
+            font-weight: 700;
+            letter-spacing: 0.4px;
+            white-space: nowrap;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 0.65rem;
+            flex-shrink: 0;
+        }
+
+        .theme-toggle {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            border: 1px solid var(--border-subtle);
+            background: var(--bg-card) !important;
+            color: var(--text-primary) !important;
+            font-size: 1.05rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            cursor: pointer;
+            transition: transform 0.15s ease, border-color 0.2s ease;
+        }
+
+        .theme-toggle:active {
+            transform: scale(0.92);
+        }
+
+        .menu-toggle {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            border: 1px solid var(--border-subtle);
+            background: var(--bg-card) !important;
+            color: var(--text-primary) !important;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            cursor: pointer;
+        }
+
+        .navbar {
+            display: none;
+            position: fixed;
+            top: 67px;
+            left: 0;
+            right: 0;
+            background: var(--bg-glass) !important;
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border-subtle);
+            flex-direction: column;
+            padding: 1rem 1.25rem 1.5rem;
+            gap: 0.4rem;
+            z-index: 999;
+        }
+
+        .navbar.open {
+            display: flex;
+        }
+
+        .navbar a {
+            padding: 0.7rem 0.9rem;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 0.92rem;
+            color: var(--text-secondary);
+            white-space: nowrap;
+            transition: background 0.2s, color 0.2s;
+        }
+
+        .navbar a.active,
+        .navbar a:hover {
+            background: rgba(0, 242, 254, 0.12);
+            color: var(--text-primary);
+        }
+
+        /* ================= CONTAINER & SECTIONS ================= */
+        .container {
+            width: 100%;
+            max-width: 1120px;
+            margin: 0 auto;
+            padding: 0 1.25rem;
+        }
+
+        .section {
+            padding: 3.5rem 0;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .section-tag {
+            font-size: 0.75rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-weight: 700;
+            margin-bottom: 0.35rem;
+        }
+
+        .section-title {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.85rem;
+            line-height: 1.2;
+        }
+
+        /* ================= HERO SECTION ================= */
+        .hero {
+            padding: 2.25rem 0 3rem;
+            display: flex;
+            flex-direction: column-reverse;
+            align-items: center;
+            text-align: center;
+            gap: 2rem;
+        }
+
+        .hero-visual {
+            position: relative;
+            width: 210px;
+            height: 210px;
+            margin: 0 auto;
+        }
+
+        .image-ring {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            padding: 5px;
+            background: linear-gradient(135deg, #00f2fe, #a855f7, #f59e0b);
+            box-shadow: 0 0 35px var(--accent-glow);
+        }
+
+        .image-ring img {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+            background: var(--bg-main);
+        }
+
+        .float-pill {
+            position: absolute;
+            background: var(--bg-glass) !important;
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--border-subtle);
+            padding: 0.4rem 0.75rem;
+            border-radius: 999px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            box-shadow: var(--shadow-card);
+            white-space: nowrap;
+        }
+
+        .pill-top { top: 8px; right: -16px; }
+        .pill-bottom { bottom: 8px; left: -16px; }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            padding: 0.4rem 0.9rem;
+            border-radius: 999px;
+            background: rgba(0, 242, 254, 0.1);
+            border: 1px solid rgba(0, 242, 254, 0.3);
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            margin-bottom: 1rem;
+        }
+
+        .hero-greeting {
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+
+        .hero-name {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 2.35rem;
+            line-height: 1.15;
+            margin: 0.25rem 0 0.5rem;
+        }
+
+        .hero-role {
+            font-size: 1.15rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            min-height: 1.75rem;
+        }
+
+        .cursor {
+            display: inline-block;
+            width: 2px;
+            height: 1.1em;
+            background: #fb7185;
+            vertical-align: middle;
+            animation: blink 0.8s infinite;
+        }
+
+        @keyframes blink { 50% { opacity: 0; } }
+
+        .hero-desc {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            max-width: 540px;
+            margin: 0 auto 1.75rem;
+        }
+
+        .btn-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+            width: 100%;
+            max-width: 340px;
+            margin: 0 auto 1.75rem;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.55rem;
+            padding: 0.85rem 1.4rem;
+            border-radius: 14px;
+            font-weight: 700;
+            font-size: 0.92rem;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            cursor: pointer;
+        }
+
+        .btn:active {
+            transform: scale(0.97);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #00f2fe 0%, #3b82f6 100%);
+            color: #040814 !important;
+            box-shadow: 0 8px 20px rgba(0, 242, 254, 0.25);
+        }
+
+        .btn-secondary {
+            background: var(--bg-card) !important;
+            border: 1px solid rgba(245, 158, 11, 0.4);
+            color: var(--text-primary) !important;
+        }
+
+        .social-row {
+            display: flex;
+            justify-content: center;
+            gap: 0.85rem;
+        }
+
+        .social-btn {
+            width: 42px;
+            height: 42px;
+            border-radius: 12px;
+            background: var(--bg-card) !important;
+            border: 1px solid var(--border-subtle);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            color: var(--text-primary) !important;
+            transition: transform 0.2s, border-color 0.2s;
+        }
+
+        .social-btn:hover {
+            transform: translateY(-3px);
+            border-color: #00f2fe;
+        }
+
+        /* ================= STATS GRID ================= */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 0.85rem;
+        }
+
+        .stat-card {
+            background: var(--bg-card) !important;
+            border: 1px solid var(--border-subtle);
+            border-radius: 18px;
+            padding: 1.25rem 1rem;
+            text-align: center;
+            box-shadow: var(--shadow-card);
+        }
+
+        .stat-card i {
+            font-size: 1.35rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-card h3 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.75rem;
+            line-height: 1.1;
+            margin-bottom: 0.25rem;
+        }
+
+        .stat-card p {
+            font-size: 0.78rem;
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+
+        /* ================= ABOUT CARD ================= */
+        .about-card {
+            background: var(--bg-card) !important;
+            border: 1px solid var(--border-subtle);
+            border-radius: 22px;
+            padding: 1.5rem;
+            box-shadow: var(--shadow-card);
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .about-img {
+            width: 100%;
+            height: 240px;
+            border-radius: 16px;
+            object-fit: cover;
+        }
+
+        .about-text h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.75rem;
+            line-height: 1.3;
+        }
+
+        .about-text p {
+            color: var(--text-secondary);
+            font-size: 0.92rem;
+            margin-bottom: 0.9rem;
+        }
+
+        .chip-cloud {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin: 1.1rem 0 1.4rem;
+        }
+
+        .chip {
+            padding: 0.35rem 0.75rem;
+            border-radius: 8px;
+            background: rgba(148, 163, 184, 0.1);
+            border: 1px solid var(--border-subtle);
+            font-size: 0.78rem;
+            font-weight: 600;
+        }
+
+        /* ================= SERVICES & PROJECTS ================= */
+        .card-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1rem;
+        }
+
+        .glass-card {
+            background: var(--bg-card) !important;
+            border: 1px solid var(--border-subtle);
+            border-radius: 20px;
+            padding: 1.4rem;
+            box-shadow: var(--shadow-card);
+            transition: transform 0.25s ease, border-color 0.25s ease;
+        }
+
+        .glass-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(0, 242, 254, 0.35);
+        }
+
+        .service-icon {
+            width: 46px;
+            height: 46px;
+            border-radius: 12px;
+            background: rgba(148, 163, 184, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+            margin-bottom: 1rem;
+        }
+
+        .glass-card h3 {
+            font-size: 1.15rem;
+            margin-bottom: 0.45rem;
+        }
+
+        .glass-card p {
+            color: var(--text-secondary);
+            font-size: 0.88rem;
+        }
+
+        .project-card {
+            padding: 0;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .project-thumb {
+            width: 100%;
+            height: 185px;
+            object-fit: cover;
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .project-body {
+            padding: 1.35rem;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .project-cat {
+            font-size: 0.72rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 700;
+            margin-bottom: 0.35rem;
+        }
+
+        .project-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.4rem;
+            margin-top: 1rem;
+        }
+
+        .project-tags span {
+            font-size: 0.72rem;
+            padding: 0.25rem 0.6rem;
+            border-radius: 6px;
+            background: rgba(0, 242, 254, 0.12);
+            color: #0284c7;
+            font-weight: 700;
+        }
+
+        [data-theme="dark"] .project-tags span {
+            color: #38bdf8;
+        }
+
+        /* ================= CTA BANNER ================= */
+        .cta-box {
+            background: linear-gradient(135deg, rgba(0, 242, 254, 0.14), rgba(168, 85, 247, 0.15));
+            border: 1px solid rgba(0, 242, 254, 0.28);
+            border-radius: 24px;
+            padding: 2.25rem 1.4rem;
+            text-align: center;
+        }
+
+        .cta-box h2 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.65rem;
+            margin-bottom: 0.65rem;
+        }
+
+        .cta-box p {
+            color: var(--text-secondary);
+            font-size: 0.92rem;
+            margin-bottom: 1.5rem;
+            max-width: 480px;
+            margin-inline: auto;
+        }
+
+        /* ================= FOOTER ================= */
+        .footer {
+            border-top: 1px solid var(--border-subtle);
+            padding: 2.75rem 0 1.75rem;
+            margin-top: 2rem;
+            background: var(--bg-glass) !important;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.75rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer h4 {
+            font-size: 1rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .footer-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem 1.25rem;
+        }
+
+        .footer-links a,
+        .contact-item {
+            font-size: 0.88rem;
+            color: var(--text-secondary);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .copyright {
+            text-align: center;
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            padding-top: 1.25rem;
+            border-top: 1px solid var(--border-subtle);
+        }
+
+        #back-to-top {
+            position: fixed;
+            bottom: 1.25rem;
+            right: 1.25rem;
+            width: 42px;
+            height: 42px;
+            border-radius: 12px;
+            border: none;
+            background: linear-gradient(135deg, #00f2fe, #3b82f6);
+            color: #040814;
+            font-size: 1rem;
+            box-shadow: 0 6px 18px rgba(0, 242, 254, 0.35);
+            cursor: pointer;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s, transform 0.3s;
+            z-index: 900;
+        }
+
+        #back-to-top.show {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        /* ================= DESKTOP SCALING (900px+) ================= */
+        @media (min-width: 900px) {
+            .menu-toggle {
+                display: none !important;
+            }
+
+            .navbar {
+                display: flex !important;
+                position: static;
+                flex-direction: row;
+                align-items: center;
+                background: transparent !important;
+                backdrop-filter: none;
+                border: none;
+                padding: 0;
+                gap: 0.25rem;
+            }
+
+            .hero {
+                flex-direction: row;
+                text-align: left;
+                justify-content: space-between;
+                padding: 4.5rem 0;
+            }
+
+            .hero-content { max-width: 580px; }
+            .hero-desc { margin-left: 0; }
+            .btn-group { flex-direction: row; max-width: none; margin-left: 0; }
+            .social-row { justify-content: flex-start; }
+
+            .hero-visual {
+                width: 290px;
+                height: 290px;
+                margin: 0;
+            }
+
+            .hero-name { font-size: 3.25rem; }
+
+            .stats-grid { grid-template-columns: repeat(4, 1fr); }
+
+            .about-card {
+                flex-direction: row;
+                align-items: center;
+                padding: 2rem;
+            }
+
+            .about-img {
+                width: 320px;
+                height: 320px;
+                flex-shrink: 0;
+            }
+
+            .card-grid.services { grid-template-columns: repeat(2, 1fr); }
+            .card-grid.projects { grid-template-columns: repeat(3, 1fr); }
+            .footer-grid { grid-template-columns: 1.4fr 1fr 1fr; }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- ================= HEADER ================= -->
+<header class="header">
+    <a href="index.html" class="logo-wrapper">
+        <img src="images/profile.png" alt="Yaikob Tesgera" class="logo-avatar">
+        <span class="logo-text"><span class="grad-pink">YAI</span><span class="grad-purple">KOB TES</span><span class="grad-cyan">GERA</span></span>
+    </a>
+
+    <nav class="navbar" id="navbar">
+        <a href="index.html" class="active">Home</a>
+        <a href="about.html">About</a>
+        <a href="projects.html">Projects</a>
+        <a href="services.html">Services</a>
+        <a href="jabaa-company/index.html"><i class="fas fa-building grad-gold"></i> <span class="grad-gold">Jabaa Enterprise</span></a>
+        <a href="contact.html">Contact</a>
+    </nav>
+
+    <div class="header-actions">
+        <button id="theme-toggle" class="theme-toggle" aria-label="Toggle Light and Dark Theme" title="Switch Theme">
+            <i class="fas fa-sun" id="theme-icon"></i>
+        </button>
+
+        <button class="menu-toggle" id="menu-toggle" aria-label="Toggle navigation">
+            <i class="fas fa-bars"></i>
+        </button>
+    </div>
+</header>
+
+<main class="container">
+
+    <!-- ================= HERO ================= -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="badge">
+                <i class="fas fa-bolt grad-gold"></i>
+                <span class="grad-cyan">NEXT-GEN DIGITAL ARCHITECT</span>
+            </div>
+
+            <p class="hero-greeting">Welcome to the Future, I'm</p>
+            <h1 class="hero-name">
+                <span class="grad-cyan">Yaikob</span> <span class="grad-purple">Tesgera</span>
+            </h1>
+
+            <h2 class="hero-role">
+                I'm a <span id="typing" class="grad-pink"></span><span class="cursor"></span>
+            </h2>
+
+            <p class="hero-desc">
+                <span class="grad-emerald">Computer Science</span> specialist building
+                <span class="grad-cyan">futuristic web applications</span>, high-performance systems,
+                <span class="grad-purple">secure network infrastructure</span>, and innovative ecosystems at
+                <span class="grad-gold">Jabaa Enterprise</span>.
+            </p>
+
+            <div class="btn-group">
+                <a href="projects.html" class="btn btn-primary">
+                    View My Work <i class="fas fa-arrow-right"></i>
+                </a>
+                <a href="jabaa-company/index.html" class="btn btn-secondary">
+                    <span class="grad-gold">Jabaa Enterprise</span> <i class="fas fa-arrow-up-right-from-square grad-gold"></i>
+                </a>
+            </div>
+
+            <div class="social-row">
+                <a href="#" class="social-btn" aria-label="GitHub"><i class="fab fa-github"></i></a>
+                <a href="#" class="social-btn" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                <a href="https://t.me/JabaaPioneer" target="_blank" class="social-btn" aria-label="Telegram"><i class="fab fa-telegram grad-cyan"></i></a>
+                <a href="#" class="social-btn" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+            </div>
+        </div>
+
+        <div class="hero-visual">
+            <div class="image-ring">
+                <img src="images/profile.png" alt="Yaikob Tesgera">
+            </div>
+            <div class="float-pill pill-top">
+                <i class="fas fa-code grad-cyan"></i>
+                <span class="grad-cyan">Developer</span>
+            </div>
+            <div class="float-pill pill-bottom">
+                <i class="fas fa-network-wired grad-purple"></i>
+                <span class="grad-purple">IT & Network</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= STATS ================= -->
+    <section class="section">
+        <div class="stats-grid">
+            <div class="stat-card">
+                <i class="fas fa-diagram-project grad-cyan"></i>
+                <h3 class="counter grad-cyan" data-target="15">0</h3>
+                <p>Projects Completed</p>
+            </div>
+            <div class="stat-card">
+                <i class="fas fa-code grad-purple"></i>
+                <h3 class="counter grad-purple" data-target="10">0</h3>
+                <p>Tech Stack Tools</p>
+            </div>
+            <div class="stat-card">
+                <i class="fas fa-certificate grad-pink"></i>
+                <h3 class="counter grad-pink" data-target="4">0</h3>
+                <p>Certifications</p>
+            </div>
+            <div class="stat-card">
+                <i class="fas fa-lightbulb grad-gold"></i>
+                <h3 class="counter grad-gold" data-target="20">0</h3>
+                <p>Smart Innovations</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= ABOUT PREVIEW ================= -->
+    <section class="section">
+        <div class="section-header">
+            <p class="section-tag grad-cyan">WHO I AM</p>
+            <h2 class="section-title">About <span class="grad-purple">Me</span></h2>
+        </div>
+
+        <div class="about-card">
+            <img src="images/profile4.jpg" alt="About Yaikob" class="about-img">
+            <div class="about-text">
+                <h3><span class="grad-cyan">Computer Science</span> Engineer & <span class="grad-gold">Tech Innovator</span></h3>
+                <p>
+                    I specialize in modern <span class="grad-pink">software architecture</span>, full-stack web engineering,
+                    enterprise <span class="grad-emerald">networking & security</span>, and scalable database systems.
+                </p>
+                <p>
+                    My mission is to engineer secure, high-tech ecosystems that power digital transformation through
+                    <span class="grad-gold">Jabaa Enterprise</span> and <span class="grad-cyan">Jabaa Pioneer</span> media.
+                </p>
+
+                <div class="chip-cloud">
+                    <span class="chip grad-cyan">HTML5 & CSS3</span>
+                    <span class="chip grad-gold">JavaScript</span>
+                    <span class="chip grad-emerald">Python</span>
+                    <span class="chip grad-purple">PHP</span>
+                    <span class="chip grad-pink">MySQL</span>
+                    <span class="chip grad-cyan">Cisco Networking</span>
+                    <span class="chip grad-purple">Git & Linux</span>
+                </div>
+
+                <a href="about.html" class="btn btn-primary">More About Me</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= SERVICES ================= -->
+    <section class="section">
+        <div class="section-header">
+            <p class="section-tag grad-gold">WHAT I DO</p>
+            <h2 class="section-title">My <span class="grad-cyan">Services</span></h2>
+        </div>
+
+        <div class="card-grid services">
+            <div class="glass-card">
+                <div class="service-icon"><i class="fas fa-laptop-code grad-cyan"></i></div>
+                <h3 class="grad-cyan">Web Engineering</h3>
+                <p>Futuristic, fast, and mobile-responsive web systems optimized for modern performance.</p>
+            </div>
+
+            <div class="glass-card">
+                <div class="service-icon"><i class="fas fa-database grad-purple"></i></div>
+                <h3 class="grad-purple">Database Architecture</h3>
+                <p>High-availability relational database design, optimization, security, and API integration.</p>
+            </div>
+
+            <div class="glass-card">
+                <div class="service-icon"><i class="fas fa-network-wired grad-emerald"></i></div>
+                <h3 class="grad-emerald">Enterprise Networking</h3>
+                <p>Cisco switch configuration, LAN security, access control, and infrastructure troubleshooting.</p>
+            </div>
+
+            <div class="glass-card">
+                <div class="service-icon"><i class="fas fa-mobile-screen grad-gold"></i></div>
+                <h3 class="grad-gold">Mini-Apps & Mobile UI</h3>
+                <p>Interactive Telegram Mini Apps and seamless cross-device progressive web interfaces.</p>
+            </div>
+        </div>
+
+        <div style="text-align: center; margin-top: 1.5rem;">
+            <a href="services.html" class="btn btn-secondary">View All Services</a>
+        </div>
+    </section>
+
+    <!-- ================= PROJECTS ================= -->
+    <section class="section">
+        <div class="section-header">
+            <p class="section-tag grad-pink">PORTFOLIO SHOWCASE</p>
+            <h2 class="section-title">Featured <span class="grad-gold">Projects</span></h2>
+        </div>
+
+        <div class="card-grid projects">
+            <article class="glass-card project-card">
+                <img src="images/profile-1.png" alt="Jabaa Enterprise Official Portal" class="project-thumb">
+                <div class="project-body">
+                    <span class="project-cat grad-gold">Enterprise System & Platform</span>
+                    <h3><span class="grad-gold">Jabaa Enterprise</span> Official Hub</h3>
+                    <p>Corporate ecosystem uniting financial trackers, IT solutions, routing tools, and Jabaa Pioneer media.</p>
+                    <div class="project-tags">
+                        <span>HTML / CSS</span>
+                        <span>JavaScript</span>
+                        <span>Mini-App API</span>
+                    </div>
+                    <a href="jabaa-company/index.html" class="btn btn-primary" style="margin-top: 1.2rem; padding: 0.65rem 1rem; font-size: 0.85rem;">
+                        Visit Enterprise <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+            </article>
+
+            <article class="glass-card project-card">
+                <img src="images/profile-2.png" alt="Jinka Blood Bank Network" class="project-thumb">
+                <div class="project-body">
+                    <span class="project-cat grad-cyan">Healthcare Web System</span>
+                    <h3>Jinka Blood Bank Network</h3>
+                    <p>Full-featured donor coordination platform and automated blood inventory database system.</p>
+                    <div class="project-tags">
+                        <span>PHP</span>
+                        <span>MySQL</span>
+                        <span>JavaScript</span>
+                    </div>
+                </div>
+            </article>
+
+            <article class="glass-card project-card">
+                <img src="images/profile-3.png" alt="Cisco Network Infrastructure" class="project-thumb">
+                <div class="project-body">
+                    <span class="project-cat grad-emerald">Infrastructure & Security</span>
+                    <h3>Cisco Network Infrastructure</h3>
+                    <p>Enterprise LAN cabling, router port security, and automated network maintenance protocols.</p>
+                    <div class="project-tags">
+                        <span>Cisco</span>
+                        <span>Networking</span>
+                        <span>Security</span>
+                    </div>
+                </div>
+            </article>
+        </div>
+
+        <div style="text-align: center; margin-top: 1.75rem;">
+            <a href="projects.html" class="btn btn-primary">See All Projects</a>
+        </div>
+    </section>
+
+    <!-- ================= CTA ================= -->
+    <section class="section">
+        <div class="cta-box">
+            <h2>Have a <span class="grad-cyan">Future Project</span> in Mind?</h2>
+            <p>Let's collaborate to build scalable, intelligent, and world-class digital solutions.</p>
+            <a href="contact.html" class="btn btn-primary">
+                Let's Connect <i class="fas fa-paper-plane"></i>
+            </a>
+        </div>
+    </section>
+
+</main>
+
+<!-- ================= FOOTER ================= -->
+<footer class="footer">
+    <div class="container">
+        <div class="footer-grid">
+            <div>
+                <a href="index.html" class="logo-wrapper" style="margin-bottom: 0.85rem;">
+                    <img src="images/profile-3.png" alt="Yaikob Tesgera" class="logo-avatar">
+                    <span class="logo-text"><span class="grad-cyan">YAIKOB</span> <span class="grad-purple">TESGERA</span></span>
+                </a>
+                <p style="font-size: 0.88rem; color: var(--text-secondary);">
+                    Computer Science innovator and IT Specialist engineering high-tech digital systems.
+                </p>
+            </div>
+
+            <div>
+                <h4>Quick Links</h4>
+                <div class="footer-links">
+                    <a href="about.html">About</a>
+                    <a href="projects.html">Projects</a>
+                    <a href="services.html">Services</a>
+                    <a href="jabaa-company/index.html" class="grad-gold">Jabaa Enterprise</a>
+                    <a href="contact.html">Contact</a>
+                </div>
+            </div>
+
+            <div>
+                <h4>Direct Contact</h4>
+                <a href="mailto:yaikobtesgera0@gmail.com" class="contact-item">
+                    <i class="fas fa-envelope grad-cyan"></i> yaikobtesgera0@gmail.com
+                </a>
+                <a href="tel:+251917345202" class="contact-item">
+                    <i class="fas fa-phone grad-emerald"></i> +251 917 345 202
+                </a>
+                <a href="https://t.me/jabaakeessan" target="_blank" class="contact-item">
+                    <i class="fab fa-telegram grad-cyan"></i> @jabaakeessan
+                </a>
+            </div>
+        </div>
+
+        <div class="copyright">
+            © <span id="year"></span> <span class="grad-cyan">Yaikob Tesgera</span>. All Rights Reserved.
+        </div>
+    </div>
+</footer>
+
+<button id="back-to-top" aria-label="Back to top">
+    <i class="fas fa-arrow-up"></i>
+</button>
+
+<script src="js/script.js"></script>
+
+<script>
+    // Mobile Menu Toggle
+    const menuToggle = document.getElementById('menu-toggle');
+    const navbar = document.getElementById('navbar');
+    menuToggle.addEventListener('click', () => {
+        navbar.classList.toggle('open');
+        const icon = menuToggle.querySelector('i');
+        icon.classList.toggle('fa-bars');
+        icon.classList.toggle('fa-xmark');
+    });
+
+    // Icon-Only 2-Theme Toggle (Dark / Light)
+    const themeToggle = document.getElementById('theme-toggle');
+    const themeIcon = document.getElementById('theme-icon');
+
+    function applyTheme(theme) {
+        const nextTheme = theme === 'light' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', nextTheme);
+        document.body.setAttribute('data-theme', nextTheme);
+        try {
+            localStorage.setItem('portfolio-theme', nextTheme);
+        } catch (_) {}
+
+        // Show sun when in dark mode (click for light), moon when in light mode (click for dark)
+        if (nextTheme === 'dark') {
+            themeIcon.className = 'fas fa-sun';
+            themeIcon.style.color = '#facc15';
+        } else {
+            themeIcon.className = 'fas fa-moon';
+            themeIcon.style.color = '#0284c7';
+        }
+    }
+
+    let initialTheme = 'dark';
+    try {
+        if (localStorage.getItem('portfolio-theme') === 'light') {
+            initialTheme = 'light';
+        }
+    } catch (_) {}
+    applyTheme(initialTheme);
+
+    themeToggle.addEventListener('click', () => {
+        const current = document.documentElement.getAttribute('data-theme');
+        applyTheme(current === 'light' ? 'dark' : 'light');
+    });
+
+    // Typing Animation
+    const roles = [
+        "Full-Stack Web Developer",
+        "Computer Science Specialist",
+        "IT & Network Administrator",
+        "Founder of Jabaa Enterprise"
+    ];
+    let roleIdx = 0, charIdx = 0, isDeleting = false;
+    const typingEl = document.getElementById('typing');
+
+    function typeLoop() {
+        const current = roles[roleIdx];
+        typingEl.textContent = current.substring(0, charIdx);
+
+        if (!isDeleting && charIdx < current.length) {
+            charIdx++;
+            setTimeout(typeLoop, 75);
+        } else if (isDeleting && charIdx > 0) {
+            charIdx--;
+            setTimeout(typeLoop, 40);
+        } else {
+            isDeleting = !isDeleting;
+            if (!isDeleting) roleIdx = (roleIdx + 1) % roles.length;
+            setTimeout(typeLoop, isDeleting ? 1400 : 350);
+        }
+    }
+    typeLoop();
+
+    // Animated Counters on Scroll
+    const counters = document.querySelectorAll('.counter');
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                const el = entry.target;
+                const target = +el.dataset.target;
+                let count = 0;
+                const step = Math.max(1, Math.ceil(target / 30));
+                const timer = setInterval(() => {
+                    count += step;
+                    if (count >= target) {
+                        el.textContent = target + "+";
+                        clearInterval(timer);
+                    } else {
+                        el.textContent = count;
+                    }
+                }, 40);
+                observer.unobserve(el);
+            }
+        });
+    }, { threshold: 0.4 });
+    counters.forEach(c => observer.observe(c));
+
+    // Dynamic Year & Back-to-Top
+    document.getElementById('year').textContent = new Date().getFullYear();
+    const topBtn = document.getElementById('back-to-top');
+    window.addEventListener('scroll', () => {
+        topBtn.classList.toggle('show', window.scrollY > 350);
+    });
+    topBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+</script>
+
+</body>
+</html>
